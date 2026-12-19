@@ -1,0 +1,26 @@
+body { overflow: hidden; }
+
+.intro {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.world { position: absolute; inset: 0; }
+.sea   { position: absolute; inset: 0; background: linear-gradient(#4fc3f7, #0288d1); }
+
+.cloud { position: absolute; top: 0; height: 100%; width: 55%; background: #fff; }
+.cloud-left  { left: 0; }
+.cloud-right { right: 0; }
+
+.xpecto {
+  position: absolute; inset: 0; margin: 0;
+  display: grid; place-items: center;
+  font-size: clamp(3rem, 12vw, 9rem);
+  color: #fff;
+  -webkit-text-stroke: 6px #1e6fb5;
+  paint-order: stroke fill;
+  letter-spacing: 0.08em;
+  font-family: "Lilita One", sans-serif;
+  opacity: 0.15;
+}

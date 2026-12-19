@@ -1,0 +1,103 @@
+body { overflow: hidden; }
+
+.intro { position: fixed; inset: 0; overflow: hidden; background: #14b0cf; }
+
+/* ---------- SEA ---------- */
+.world { position: absolute; inset: 0; will-change: transform; }
+
+.sea {
+  position: absolute; inset: 0; overflow: hidden;
+  background: linear-gradient(#35cfdc 0%, #14b0cf 50%, #0a86b4 100%);
+}
+
+.waves {
+  position: absolute; top: 0; left: 0; height: 100%;
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+.waves-a {
+  width: calc(100% + 240px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='80' viewBox='0 0 240 80'%3E%3Cpath d='M0 40 Q30 28 60 40 T120 40 T180 40 T240 40' fill='none' stroke='white' stroke-opacity='0.35' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 240px 80px;
+  animation: drift-a 16s linear infinite;
+}
+
+.waves-b {
+  width: calc(100% + 180px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='60' viewBox='0 0 180 60'%3E%3Cpath d='M0 30 Q22 20 45 30 T90 30 T135 30 T180 30' fill='none' stroke='white' stroke-opacity='0.2' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 180px 60px;
+  background-position: 40px 25px;
+  animation: drift-b 22s linear infinite;
+}
+
+@keyframes drift-a {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-240px, 0, 0); }
+}
+@keyframes drift-b {
+  from { transform: translate3d(-180px, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+
+/* ---------- ISLANDS ---------- */
+.islands { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.foam {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: foam 3.4s ease-in-out infinite;
+}
+@keyframes foam {
+  0%, 100% { transform: scale(1);     opacity: 0.95; }
+  50%      { transform: scale(1.035); opacity: 0.5; }
+}
+
+.palm {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from { transform: rotate(-2.5deg); }
+  to   { transform: rotate(2.5deg); }
+}
+
+/* ---------- CLOUD LAYERS ---------- */
+.cloud-fill { position: absolute; inset: 0; background: #fff; z-index: 1; }
+
+.layer { position: absolute; inset: 0; }
+.layer-back  { z-index: 2; }
+.layer-front { z-index: 3; }
+
+.cluster {
+  position: absolute;
+  width: 0; height: 0;
+  will-change: transform, opacity;
+}
+
+.puff {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle closest-side, #fff 0%, #fff 45%, rgba(255,255,255,0) 100%);
+}
+.puff.shade {
+  background: radial-gradient(circle closest-side, #cfe2f3 0%, #cfe2f3 40%, rgba(207,226,243,0) 100%);
+}
+
+/* ---------- TEXT ---------- */
+.xpecto {
+  position: absolute; inset: 0; margin: 0; z-index: 5;
+  display: grid; place-items: center;
+  font-family: "Lilita One", sans-serif;
+  font-size: clamp(3rem, 12vw, 9rem);
+  letter-spacing: 0.08em;
+  color: #fff;
+  -webkit-text-stroke: 12px #0d3b66;
+  paint-order: stroke fill;
+  text-shadow: 0 10px 0 #082a4a;
+  opacity: 0.15;
+  will-change: transform, opacity;
+}
