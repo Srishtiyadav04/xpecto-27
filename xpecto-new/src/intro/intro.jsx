@@ -13,7 +13,6 @@ function seeded(seed) {
   };
 }
 
-// two depth layers of cloud clusters
 const LAYERS = {
   back:  { name: "back",  seed: 3,  cols: 4, rows: 3, perCluster: 5, size: [22, 34], shadeChance: 0.85 },
   front: { name: "front", seed: 11, cols: 5, rows: 4, perCluster: 5, size: [18, 30], shadeChance: 0.25 },
@@ -81,7 +80,7 @@ export default function IntroScene() {
       const halfDiag = Math.hypot(W / 2, H / 2);
 
       gsap.set(".xpecto", { opacity: 0.15, scale: 0.96 });
-      gsap.set(".world", { transformOrigin: "50% 55%" });
+      gsap.set(".world", { transformOrigin: "51% 50.5%", scale: 1 });
 
       const tl = gsap.timeline({ delay: 0.5 });
 
@@ -89,13 +88,9 @@ export default function IntroScene() {
         .to(".xpecto", { opacity: 0, scale: 1.08, duration: 1.4, ease: "sine.out" })
         .addLabel("part", "-=0.8");
 
-      // solid white backing thins out as the clusters start to move
       tl.to(".cloud-fill", { opacity: 0, duration: 1.8, ease: "power1.inOut" }, "part+=0.3");
+      tl.to(".world", { scale: 1.35, duration: 9, ease: "power2.out" }, "part");
 
-      // slow zoom toward the island
-      tl.to(".world", { scale: 1.12, duration: 8, ease: "sine.inOut" }, "part");
-
-      // every cluster drifts away from the center on its own path
       root.current.querySelectorAll(".cluster").forEach((el) => {
         const front = el.dataset.layer === "front";
         const cx = parseFloat(el.dataset.x);
@@ -106,7 +101,7 @@ export default function IntroScene() {
         const fromCenter = Math.hypot(vx, vy);
 
         let angle = fromCenter < 40 ? Math.random() * Math.PI * 2 : Math.atan2(vy, vx);
-        angle += (Math.random() - 0.5) * 0.7; // organic wobble
+        angle += (Math.random() - 0.5) * 0.7;
 
         const dist = reach * (front ? 1.25 : 0.8) * (0.8 + Math.random() * 0.4);
         const dur = front ? 4.6 : 6.2;
