@@ -69,8 +69,18 @@ function CloudLayer({ config }) {
   );
 }
 
-export default function IntroScene() {
+const TITLE_PROPS = {
+  x: 550,
+  textAnchor: "middle",
+  fontFamily: "'Lilita One', sans-serif",
+  fontSize: 210,
+  letterSpacing: 4,
+};
+
+export default function IntroScene({ onIntroComplete }) {
   const root = useRef(null);
+  const doneRef = useRef(onIntroComplete);
+  doneRef.current = onIntroComplete;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -79,14 +89,27 @@ export default function IntroScene() {
       const reach = Math.max(W, H) * 1.1;
       const halfDiag = Math.hypot(W / 2, H / 2);
 
-      gsap.set(".xpecto", { opacity: 0.15, scale: 0.96 });
+      gsap.set(".xpecto", { opacity: 0.15, scale: 0.9 });
+      gsap.set(".glow", { opacity: 0, scale: 0.6 });
+      gsap.set(".logo-shine", { x: 0 });
       gsap.set(".world", { transformOrigin: "51% 50.5%", scale: 1 });
 
-      const tl = gsap.timeline({ delay: 0.5 });
+      const tl = gsap.timeline({
+        delay: 0.5,
+        onComplete: () => {
+          gsap.set(".layer, .cloud-fill, .xpecto", { display: "none" });
+          doneRef.current?.();
+        },
+      });
 
-      tl.to(".xpecto", { opacity: 1, scale: 1.04, duration: 1.6, ease: "sine.in" })
-        .to(".xpecto", { opacity: 0, scale: 1.08, duration: 1.4, ease: "sine.out" })
-        .addLabel("part", "-=0.8");
+      tl.addLabel("flash")
+        .to(".xpecto", { opacity: 1, scale: 1.04, duration: 1, ease: "back.out(2)" }, "flash")
+        .to(".glow", { opacity: 1, scale: 1.15, duration: 0.6, ease: "power2.out" }, "flash+=0.3")
+        .to(".logo-shine", { x: 1500, duration: 1, ease: "power1.inOut" }, "flash+=1.2")
+        .to(".glow", { opacity: 0, duration: 0.9, ease: "power1.in" }, "flash+=1.8")
+        .to(".xpecto", { opacity: 0.35, duration: 0.6, ease: "sine.inOut" }, "flash+=2.6")
+        .to(".xpecto", { opacity: 0, scale: 1.1, duration: 1.2, ease: "sine.out" }, "flash+=3.2")
+        .addLabel("part", "flash+=3.4");
 
       tl.to(".cloud-fill", { opacity: 0, duration: 1.8, ease: "power1.inOut" }, "part+=0.3");
       tl.to(".world", { scale: 1.35, duration: 9, ease: "power2.out" }, "part");
@@ -120,6 +143,10 @@ export default function IntroScene() {
         );
         tl.to(el, { opacity: 0, duration: dur * 0.5, ease: "none" }, `part+=${delay + dur * 0.5}`);
       });
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        tl.progress(1);
+      }
     }, root);
 
     return () => ctx.revert();
@@ -139,7 +166,68 @@ export default function IntroScene() {
       <CloudLayer config={LAYERS.back} />
       <CloudLayer config={LAYERS.front} />
 
-      <h1 className="xpecto">XPECTO</h1>
+      <h1 className="xpecto" aria-label="XPECTO">
+        <span className="glow" />
+        <svg className="logo" viewBox="0 0 1100 270" aria-hidden="true">
+          <defs>
+            <linearGradient id="iceFill" gradientUnits="userSpaceOnUse" x1="0" y1="48" x2="0" y2="198">
+              <stop offset="0" stopColor="#ffffff" />
+              <stop offset="0.22" stopColor="#eafaff" />
+              <stop offset="0.42" stopColor="#b6e9fc" />
+              <stop offset="0.5" stopColor="#7fd2f4" />
+              <stop offset="0.72" stopColor="#3f9fe0" />
+              <stop offset="1" stopColor="#1f6db3" />
+            </linearGradient>
+
+            <linearGradient id="gloss" gradientUnits="userSpaceOnUse" x1="0" y1="48" x2="0" y2="125">
+              <stop offset="0" stopColor="#fff" stopOpacity="0.7" />
+              <stop offset="0.94" stopColor="#fff" stopOpacity="0.25" />
+              <stop offset="0.95" stopColor="#fff" stopOpacity="0" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
+
+            <pattern id="facets" patternUnits="userSpaceOnUse" width="46" height="46" patternTransform="rotate(28)">
+              <rect width="12" height="46" fill="#fff" fillOpacity="0.22" />
+            </pattern>
+
+            <linearGradient id="shineGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#fff" stopOpacity="0" />
+              <stop offset="0.5" stopColor="#fff" stopOpacity="0.95" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
+
+            <clipPath id="titleClip">
+              <text {...TITLE_PROPS} y="195">XPECTO</text>
+            </clipPath>
+          </defs>
+
+          {[16, 12, 8, 4].map((d) => (
+            <text
+              key={d}
+              {...TITLE_PROPS}
+              y={195 + d}
+              fill="#0a2342"
+              stroke="#0a2342"
+              strokeWidth="34"
+              strokeLinejoin="round"
+            >
+              XPECTO
+            </text>
+          ))}
+          <text {...TITLE_PROPS} y="195" fill="#0d2a4d" stroke="#0d2a4d" strokeWidth="34" strokeLinejoin="round">
+            XPECTO
+          </text>
+          <text {...TITLE_PROPS} y="195" fill="url(#iceFill)" stroke="#c8efff" strokeWidth="2.5" strokeLinejoin="round">
+            XPECTO
+          </text>
+          <text {...TITLE_PROPS} y="195" fill="url(#facets)">XPECTO</text>
+          <text {...TITLE_PROPS} y="195" fill="url(#gloss)">XPECTO</text>
+
+          <g clipPath="url(#titleClip)">
+            <rect className="logo-shine" x="-250" y="-10" width="160" height="300" fill="url(#shineGrad)" />
+          </g>
+        </svg>
+      </h1>
     </div>
   );
 }

@@ -87,17 +87,77 @@ body { overflow: hidden; }
   background: radial-gradient(circle closest-side, #cfe2f3 0%, #cfe2f3 40%, rgba(207,226,243,0) 100%);
 }
 
-/* ---------- TEXT ---------- */
+/* ---------- TITLE ---------- */
 .xpecto {
   position: absolute; inset: 0; margin: 0; z-index: 5;
   display: grid; place-items: center;
-  font-family: "Lilita One", sans-serif;
-  font-size: clamp(3rem, 12vw, 9rem);
-  letter-spacing: 0.08em;
-  color: #fff;
-  -webkit-text-stroke: 12px #0d3b66;
-  paint-order: stroke fill;
-  text-shadow: 0 10px 0 #082a4a;
   opacity: 0.15;
+  pointer-events: none;
   will-change: transform, opacity;
+}
+
+.glow {
+  grid-area: 1 / 1;
+  display: block;
+  width: 75vw;
+  aspect-ratio: 2 / 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(190, 240, 255, 0.95), rgba(110, 200, 245, 0.45) 55%, rgba(110, 200, 245, 0) 100%);
+}
+
+.logo {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  font-family: "Lilita One", sans-serif;
+  font-size: clamp(3.5rem, 13vw, 10rem);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  transform: rotate(-3deg);
+  width: min(64vw, 860px);
+}
+
+.logo > span {
+  grid-area: 1 / 1;
+  display: block;
+  white-space: nowrap;
+}
+
+.logo-outline {
+  color: #0d2a4d;
+  -webkit-text-stroke: 0.18em #0d2a4d;
+  paint-order: stroke fill;
+  filter:
+    drop-shadow(0 4px 0 #0a2342)
+    drop-shadow(0 4px 0 #0a2342)
+    drop-shadow(0 4px 0 #0a2342)
+    drop-shadow(0 14px 12px rgba(0, 0, 0, 0.35));
+}
+
+.logo-body {
+  background:
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.35) 0 5%, rgba(255,255,255,0) 5% 13%),
+    linear-gradient(180deg,
+      #ffffff 0%,
+      #f2fcff 20%,
+      #d3f3ff 32%,
+      #a9e5fb 44%,
+      #74cdf3 54%,
+      #43a8e3 68%,
+      #2b84c9 82%,
+      #1f6db3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-shine {
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0) 58%);
+  background-size: 250% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }

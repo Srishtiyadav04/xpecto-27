@@ -17,7 +17,11 @@ export const SMALL_ISLANDS = [
 
 export const CHARACTERS = [];
 
-export const CLAN_PLOTS = [
-  [700, 420, 40, 16], [810, 392, 42, 16], [920, 420, 40, 16], [985, 470, 36, 15],
-  [930, 522, 40, 16], [815, 535, 42, 16], [700, 515, 40, 16], [645, 465, 34, 14],
+export const CLANS = [
+  { id: "tower",    building: "tower",    color: "#e74c3c", x: 730, y: 390 },
+  { id: "cannon",   building: "cannon",   color: "#f39c12", x: 900, y: 390 },
+  { id: "barracks", building: "barracks", color: "#27ae60", x: 645, y: 460 },
+  { id: "hq",       building: "hq",       color: "#3498db", x: 815, y: 460 },
+  { id: "vault",    building: "vault",    color: "#9b59b6", x: 985, y: 460 },
+  { id: "stall",    building: "stall",    color: "#e84393", x: 815, y: 552 },
 ];
