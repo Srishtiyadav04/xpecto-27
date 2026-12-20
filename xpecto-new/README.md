@@ -1,16 +1,29 @@
-# React + Vite
+# XPECTO Intro
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Boom Beach themed intro for the XPECTO website. White clouds cover the screen, the XPECTO title flashes and fades, the clouds drift apart, and the view zooms in on the main island.
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Files
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `src/intro/intro.jsx`: intro component and animation timeline
+- `src/intro/intro.css`: styles
+- `src/intro/Islands.jsx`: main island and small islands
+- `src/intro/sceneConfig.js`: island positions, sizes and image sources
 
-## Expanding the ESLint configuration
+## Usage
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```jsx
+<IntroScene onIntroComplete={() => {}} />
+```
+
+`onIntroComplete` runs when the zoom ends or the intro is skipped.
+
+## Built with
+
+React, Vite, GSAP
